@@ -4,3 +4,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'dualsta'
 include ':app'
+include ':tester'
