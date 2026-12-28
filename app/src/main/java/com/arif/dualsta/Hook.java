@@ -20,9 +20,10 @@ public class Hook implements IXposedHookLoadPackage {
                 try {
                     if (param.hasThrowable() || Boolean.TRUE.equals(param.getResult())) return;
                     Resources res = (Resources) param.thisObject;
-                    if (KEY.equals(res.getResourceEntryName((Integer) param.args[0]))) {
+                    String n = res.getResourceEntryName((Integer) param.args[0]);
+                    if (KEY.equals(n) || "config_wifiMultiStaLocalOnlyConcurrencyEnabled".equals(n)) {
                         param.setResult(true);
-                        XposedBridge.log("DualSTA: " + KEY + " -> true");
+                        XposedBridge.log("DualSTA: " + n + " -> true");
                     }
                 } catch (Throwable ignored) {
                 }
